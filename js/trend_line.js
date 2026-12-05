@@ -29,8 +29,8 @@ export function renderTrendLine({ trend, selectedAgency }) {
 
   const plot = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
   const series = [
-    { key: "adopted", label: "Adopted", color: "#2563eb" },
-    { key: "modified", label: "Current modified", color: "#ea580c" }
+    { key: "adopted", label: "Adopted" },
+    { key: "modified", label: "Current modified" }
   ];
   const line = d3.line()
     .defined((d) => Number.isFinite(d.value))
@@ -39,7 +39,10 @@ export function renderTrendLine({ trend, selectedAgency }) {
 
   plot.append("g")
     .attr("class", "grid-lines")
-    .call(d3.axisLeft(y).ticks(4).tickSize(-innerWidth).tickFormat(d3.format("~s")));
+    .call(d3.axisLeft(y).ticks(4).tickSize(-innerWidth).tickFormat((value) => {
+      const compact = d3.format("~s")(value);
+      return compact.replace("G", "B");
+    }));
 
   plot.append("g")
     .attr("transform", `translate(0,${innerHeight})`)
@@ -51,7 +54,6 @@ export function renderTrendLine({ trend, selectedAgency }) {
       .datum(values)
       .attr("class", `trend-line trend-line--${item.key}`)
       .attr("fill", "none")
-      .attr("stroke", item.color)
       .attr("stroke-width", 2.5)
       .attr("d", line);
 
@@ -62,7 +64,6 @@ export function renderTrendLine({ trend, selectedAgency }) {
       .attr("cx", (d) => x(d.fiscalYear))
       .attr("cy", (d) => y(d.value))
       .attr("r", 3)
-      .attr("fill", item.color)
       .append("title")
       .text((d) => `FY ${d.fiscalYear} ${item.label}: ${formatDollar(d.value)}`);
   }
@@ -72,7 +73,8 @@ export function renderTrendLine({ trend, selectedAgency }) {
   series.forEach((item, index) => {
     const entry = legend.append("g").attr("transform", `translate(${index * 150},0)`);
     entry.append("line").attr("x1", 0).attr("x2", 20).attr("y1", 0).attr("y2", 0)
-      .attr("stroke", item.color).attr("stroke-width", 3);
+      .attr("class", `trend-legend__swatch trend-legend__swatch--${item.key}`)
+      .attr("stroke-width", 3);
     entry.append("text").attr("x", 26).attr("y", 4).text(item.label);
   });
 }

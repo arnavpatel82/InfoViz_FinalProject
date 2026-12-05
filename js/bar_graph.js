@@ -43,19 +43,37 @@ export function renderBarGraph({ units, selectedAgency }) {
     .attr("y", (d) => y(d.unitNumber))
     .attr("width", (d) => x(Math.max(0, d.modified)))
     .attr("height", y.bandwidth())
-    .attr("fill", "#345e87")
     .append("title")
     .text((d) => `${d.unitName}: ${formatDollar(d.modified)}`);
 
-  plot.selectAll("text.unit-label")
+  const labels = plot.selectAll("text.unit-label")
     .data(sortedUnits)
     .join("text")
     .attr("class", "unit-label")
     .attr("x", -8)
-    .attr("y", (d) => y(d.unitNumber) + y.bandwidth() / 2)
+    .attr("y", (d) => y(d.unitNumber) + 11)
     .attr("text-anchor", "end")
-    .attr("dominant-baseline", "middle")
-    .text((d) => d.unitName);
+    .each(function(d) {
+      const text = d3.select(this);
+      const maxChars = 23;
+      const words = d.unitName.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (candidate.length > maxChars && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = candidate;
+        }
+      }
+      if (line) lines.push(line);
+      const shown = lines.slice(0, 2);
+      if (lines.length > 2) shown[1] = `${shown[1].slice(0, 19)}…`;
+      shown.forEach((value, i) => text.append("tspan")
+        .attr("x", -8).attr("dy", i === 0 ? 0 : 12).text(value));
+    });
 
   plot.selectAll("text.unit-value")
     .data(sortedUnits)
@@ -68,5 +86,8 @@ export function renderBarGraph({ units, selectedAgency }) {
 
   plot.append("g")
     .attr("transform", `translate(0,${innerHeight})`)
-    .call(d3.axisBottom(x).ticks(4).tickFormat(d3.format("~s")));
+    .call(d3.axisBottom(x).ticks(4).tickFormat((value) => {
+      const compact = d3.format("~s")(value);
+      return compact.replace("G", "B");
+    }));
 }

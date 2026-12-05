@@ -29,12 +29,12 @@
 
       <div class="row g-4">
         <section class="col-lg-7" aria-labelledby="treemap-heading">
-          <div class="viz-panel h-100">
+          <div class="viz-panel treemap-panel h-100">
             <div class="viz-panel__header">
               <h2 id="treemap-heading" class="h4 mb-1">Agency budget overview</h2>
               <p class="text-secondary mb-0">Area represents the current modified budget. Select an agency to update the linked views.</p>
             </div>
-            <svg id="treemap" class="viz-svg" viewBox="0 0 760 520" role="img" aria-label="Treemap of agency budgets"></svg>
+            <svg id="treemap" class="viz-svg" viewBox="0 0 760 700" role="img" aria-label="Treemap of agency budgets"></svg>
             <div id="treemap-legend" class="treemap-legend" aria-label="Treemap color legend"></div>
           </div>
         </section>
@@ -53,7 +53,7 @@
               <h2 id="bar-heading" class="h4 mb-1">Appropriations within the agency</h2>
               <p class="text-secondary mb-0">Top nine units and Other for the selected fiscal year.</p>
             </div>
-            <svg id="bar-graph" class="viz-svg" viewBox="0 0 560 300" role="img" aria-label="Selected agency appropriation units"></svg>
+            <svg id="bar-graph" class="viz-svg" viewBox="0 0 560 420" role="img" aria-label="Selected agency appropriation units"></svg>
           </section>
         </div>
       </div>
@@ -63,7 +63,6 @@
       </footer>
     </main>
 
-    <div id="treemap-tooltip" class="tooltip" role="status"></div>
     <script src="lib/d3.v7.9.0.min.js"></script>
     <script type="module" src="js/app.js"></script>
   </body>

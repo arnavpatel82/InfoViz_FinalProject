@@ -1,4 +1,4 @@
-import { config, formatDollar, formatPercent } from "./config.js";
+import { config } from "./config.js";
 import { clearSvg, drawEmptyState } from "./helpers.js";
 
 const color = d3.scaleDiverging(d3.interpolateRgbBasis([
@@ -14,7 +14,6 @@ function fillForAgency(agency) {
 
 export function renderTreemap({ agencies, selectedAgencyId, onAgencySelect }) {
   const svg = clearSvg("#treemap");
-  const tooltip = d3.select("#treemap-tooltip");
   const { width, height, padding } = config.treemap;
 
   if (!agencies.length) {
@@ -50,26 +49,6 @@ export function renderTreemap({ agencies, selectedAgencyId, onAgencySelect }) {
         onAgencySelect(d.data.agencyId);
       }
     })
-    .on("mouseenter mousemove", (event, d) => {
-      const change = d.data.modified - d.data.adopted;
-      const percent = d.data.adopted ? formatPercent(change / d.data.adopted) : "n/a (adopted amount is zero)";
-      const tooltipNode = tooltip.node();
-      tooltip.style("display", "block")
-        .html(`
-          <strong>${d.data.agencyName}</strong><br>
-          Agency total<br><br>
-          Adopted: ${formatDollar(d.data.adopted)}<br>
-          Current modified: ${formatDollar(d.data.modified)}<br>
-          Change: ${formatDollar(change)}<br>
-          Percent change: ${percent}
-        `);
-      const bounds = tooltipNode.getBoundingClientRect();
-      const left = Math.min(event.clientX + 14, window.innerWidth - bounds.width - 12);
-      const top = Math.min(event.clientY + 14, window.innerHeight - bounds.height - 12);
-      tooltip.style("left", `${Math.max(12, left + window.scrollX)}px`)
-        .style("top", `${Math.max(12, top + window.scrollY)}px`);
-    })
-    .on("mouseleave", () => tooltip.style("display", "none"));
 
   // Names are deliberately clipped to their cells. Small agencies stay
   // interactive even when their labels are too small to read.
