@@ -5,3 +5,20 @@ import { render_trend_line } from './trend_line.js';
 
 let selected_FY = null;
 let selected_agency = null;
+
+async function main() {
+    function on_select_FY(){
+        null
+    }
+    function on_select_agency(id) {
+        if (selected_agency === id) {
+            selected_agency = null;
+          } else {
+            selected_agency = id;
+          }
+          updateViews();
+    }
+    function updateViews() {
+        null
+    }
+}
