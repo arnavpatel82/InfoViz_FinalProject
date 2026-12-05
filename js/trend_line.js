@@ -29,8 +29,8 @@ export function renderTrendLine({ trend, selectedAgency }) {
 
   const plot = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
   const series = [
-    { key: "adopted", label: "Adopted" },
-    { key: "modified", label: "Current modified" }
+    { key: "adopted", label: "Planned spending" },
+    { key: "modified", label: "Current modified spending" }
   ];
   const line = d3.line()
     .defined((d) => Number.isFinite(d.value))

@@ -69,9 +69,9 @@ export function renderTreemap({ agencies, selectedAgencyId, onAgencySelect }) {
   d3.select("#treemap-legend").html(`
     <div class="treemap-legend__encoding">
       <span class="treemap-legend__title">Area: current modified budget</span>
-      <span class="treemap-legend__title">Color: percent change from adopted</span>
+      <span class="treemap-legend__title">Color: change from planned spending</span>
     </div>
-    <div class="treemap-legend__scale" aria-label="Blue indicates lower than adopted, gray indicates little or no change, orange indicates higher than adopted">
+    <div class="treemap-legend__scale" aria-label="Blue indicates a decrease from planned spending, gray indicates little or no change, orange indicates an increase from planned spending">
       <span class="treemap-legend__endpoint">−100%</span>
       <div class="treemap-legend__gradient" aria-hidden="true"></div>
       <span class="treemap-legend__endpoint">+100%</span>
