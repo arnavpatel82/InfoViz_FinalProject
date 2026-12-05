@@ -3,59 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Assignment 6 · Airline networks</title>
+    <title>NYC Budget Explorer</title>
     <link rel="stylesheet" href="lib/bootstrap.min.css" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="data:," />
   </head>
-
   <body>
-    <main class="container-fluid px-3 px-lg-4 py-4">
-        <header class="mb-4">
-            <p class="small fw-bold text-primary mb-2">
-              INFORMATION VISUALIZATION / FINAL PROJECT
-            </p>
-            <h1 class="fw-bold mb-3">NYC Budget Explorer</h1>
-            <p>
-              Visualize the NYC gov't spending
-            </p>
-        </header>
+    <main class="container-fluid px-2 px-md-5 py-3">
+      <header class="mb-4">
+        <p class="small fw-bold text-primary mb-2">INFORMATION VISUALIZATION / FINAL PROJECT</p>
+        <h1 class="fw-bold mb-2">NYC Budget Explorer</h1>
+        <p class="lead mb-0">Explore agency budgets by fiscal year, then select an agency to compare its budget history and appropriations.</p>
+      </header>
 
-        <div
-        class="d-flex align-items-start align-items-sm-center justify-content-between gap-3 border-top border-bottom py-3 mb-3"
-      >
-        <p id="status" role="status" class="fw-semibold mb-0">
-          Loading local data…
-        </p>
-        <select 
-          name="selectFY" 
-          id="selectFY">
-        </select>
-
-        <button
-          id="reset"
-          type="button"
-          class="btn btn-outline-primary flex-shrink-0"
-        >
-          Reset selection
+      <section class="controls-bar d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-4" aria-label="Dashboard controls">
+        <p id="status" role="status" class="fw-semibold mb-0 me-sm-auto">Loading local data…</p>
+        <div class="d-flex align-items-center gap-2">
+          <label for="selectFY" class="form-label fw-semibold mb-0">Fiscal year</label>
+          <select name="selectFY" id="selectFY" class="form-select" disabled></select>
+        </div>
+        <button id="reset" type="button" class="btn btn-outline-primary flex-shrink-0" disabled>
+          Clear agency selection
         </button>
+      </section>
+
+      <div class="row g-4">
+        <section class="col-lg-7" aria-labelledby="treemap-heading">
+          <div class="viz-panel h-100">
+            <div class="viz-panel__header">
+              <h2 id="treemap-heading" class="h4 mb-1">Agency budget overview</h2>
+              <p class="text-secondary mb-0">Area represents the current modified budget. Select an agency to update the linked views.</p>
+            </div>
+            <svg id="treemap" class="viz-svg" viewBox="0 0 760 520" role="img" aria-label="Treemap of agency budgets"></svg>
+            <div id="treemap-legend" class="treemap-legend" aria-label="Treemap color legend"></div>
+          </div>
+        </section>
+
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <section class="viz-panel" aria-labelledby="trend-heading">
+            <div class="viz-panel__header">
+              <h2 id="trend-heading" class="h4 mb-1">Agency budget over time</h2>
+              <p class="text-secondary mb-0">Adopted and modified budget across fiscal years.</p>
+            </div>
+            <svg id="trend-line" class="viz-svg" viewBox="0 0 560 260" role="img" aria-label="Selected agency budget trend"></svg>
+          </section>
+
+          <section class="viz-panel" aria-labelledby="bar-heading">
+            <div class="viz-panel__header">
+              <h2 id="bar-heading" class="h4 mb-1">Appropriations within the agency</h2>
+              <p class="text-secondary mb-0">Top nine units and Other for the selected fiscal year.</p>
+            </div>
+            <svg id="bar-graph" class="viz-svg" viewBox="0 0 560 300" role="img" aria-label="Selected agency appropriation units"></svg>
+          </section>
+        </div>
       </div>
-        
-        <div>1. Treemap, takes up the left half of the dashboard. shows budget for selected FY, lets you select an agency that changes the linked views
-          <svg id="treemap" viewBox="0 0 0 0"></svg>
-          <div id="treemap-legend" class="treemap-legend"></div>
-          <div id="tooltip" class="tooltip"></div>
-        </div>
-            
-
-        <div>2. Line graph of selected agency's planned and actual spending over all FYs, takes up the top right half of the dashboard
-          <svg id="chart" viewBox="0 0 1000 520"></svg>
-          <div id="tooltip" class="tooltip"></div>
-        </div>
-
-        <div>3. Horizontal bar graph of top 9 + other units for selected agency for selected FY</div>
-
+      <footer class="small text-secondary py-3">
+        Source: NYC Open Data. D3 v7.9.0 (ISC). Bootstrap v5.3.8
+        (MIT).
+      </footer>
     </main>
+
+    <div id="treemap-tooltip" class="tooltip" role="status"></div>
     <script src="lib/d3.v7.9.0.min.js"></script>
     <script type="module" src="js/app.js"></script>
   </body>
+</html>

@@ -1,2 +1,89 @@
-/* Bootstrap handles page layout, spacing, typography, panels and buttons.
-   Only visualization-specific styling remains here. */
+/* Bootstrap supplies the general layout and form controls. These rules are
+   reserved for visualization sizing, states, and interaction feedback. */
+body {
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+.controls-bar {
+  padding: 1rem 0;
+  border-top: 1px solid #dbe3ed;
+  border-bottom: 1px solid #dbe3ed;
+}
+
+.controls-bar .form-select {
+  width: auto;
+  min-width: 7rem;
+}
+
+.viz-panel {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: .5rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+
+.viz-panel__header {
+  min-height: 3.5rem;
+  margin-bottom: .75rem;
+}
+
+.viz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.agency-cell {
+  cursor: pointer;
+}
+
+.agency-cell--selected {
+  stroke: #111827;
+  stroke-width: 3px;
+}
+
+.agency-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #111827;
+  pointer-events: none;
+}
+
+.treemap-legend {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+  color: #4b5563;
+  font-size: .875rem;
+}
+
+.treemap-legend__swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: .125rem;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  display: none;
+  max-width: 18rem;
+  padding: .625rem .75rem;
+  color: #fff;
+  background: #111827;
+  border-radius: .375rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
+  font-size: .8125rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.empty-state {
+  fill: #64748b;
+  font-size: 14px;
+}
