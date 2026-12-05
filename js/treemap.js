@@ -50,15 +50,26 @@ export function renderTreemap({ agencies, selectedAgencyId, onAgencySelect }) {
         onAgencySelect(d.data.agencyId);
       }
     })
-    .on("pointerenter pointermove", (event, d) => {
+    .on("mouseenter mousemove", (event, d) => {
       const change = d.data.modified - d.data.adopted;
-      const percent = d.data.adopted ? formatPercent(change / d.data.adopted) : "n/a";
+      const percent = d.data.adopted ? formatPercent(change / d.data.adopted) : "n/a (adopted amount is zero)";
+      const tooltipNode = tooltip.node();
       tooltip.style("display", "block")
-        .style("left", `${event.pageX + 14}px`)
-        .style("top", `${event.pageY + 14}px`)
-        .html(`<strong>${d.data.agencyName}</strong><br>Modified: ${formatDollar(d.data.modified)}<br>Change: ${formatDollar(change)} (${percent})`);
+        .html(`
+          <strong>${d.data.agencyName}</strong><br>
+          Agency total<br><br>
+          Adopted: ${formatDollar(d.data.adopted)}<br>
+          Current modified: ${formatDollar(d.data.modified)}<br>
+          Change: ${formatDollar(change)}<br>
+          Percent change: ${percent}
+        `);
+      const bounds = tooltipNode.getBoundingClientRect();
+      const left = Math.min(event.clientX + 14, window.innerWidth - bounds.width - 12);
+      const top = Math.min(event.clientY + 14, window.innerHeight - bounds.height - 12);
+      tooltip.style("left", `${Math.max(12, left + window.scrollX)}px`)
+        .style("top", `${Math.max(12, top + window.scrollY)}px`);
     })
-    .on("pointerleave", () => tooltip.style("display", "none"));
+    .on("mouseleave", () => tooltip.style("display", "none"));
 
   // Names are deliberately clipped to their cells. Small agencies stay
   // interactive even when their labels are too small to read.
@@ -77,7 +88,15 @@ export function renderTreemap({ agencies, selectedAgencyId, onAgencySelect }) {
     .text((d) => d.data.agencyName);
 
   d3.select("#treemap-legend").html(`
-    <span class="treemap-legend__swatch" style="background:${config.colors.lower}"></span> Lower than adopted
-    <span class="treemap-legend__swatch ms-2" style="background:${config.colors.higher}"></span> Higher than adopted
+    <div class="treemap-legend__encoding">
+      <span class="treemap-legend__title">Area: current modified budget</span>
+      <span class="treemap-legend__title">Color: percent change from adopted</span>
+    </div>
+    <div class="treemap-legend__scale" aria-label="Blue indicates lower than adopted, gray indicates little or no change, orange indicates higher than adopted">
+      <span class="treemap-legend__endpoint">−100%</span>
+      <div class="treemap-legend__gradient" aria-hidden="true"></div>
+      <span class="treemap-legend__endpoint">+100%</span>
+    </div>
+    <div class="treemap-legend__ticks"><span>Decrease</span><span>About the same</span><span>Increase</span></div>
   `);
 }

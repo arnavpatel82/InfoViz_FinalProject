@@ -78,19 +78,52 @@ body {
 }
 
 .treemap-legend {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(14rem, 22rem);
+  align-items: end;
+  gap: .5rem 1.5rem;
   margin-top: .75rem;
   color: #4b5563;
   font-size: .875rem;
 }
 
-.treemap-legend__swatch {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid #94a3b8;
-  border-radius: .125rem;
+.treemap-legend__encoding {
+  display: grid;
+  gap: .3rem;
+}
+
+.treemap-legend__title {
+  color: #334155;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.treemap-legend__scale {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .5rem;
+}
+
+.treemap-legend__gradient {
+  height: .75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #f3f4f6 50%, #ea580c 100%);
+}
+
+.treemap-legend__endpoint {
+  color: #64748b;
+  font-size: .7rem;
+  white-space: nowrap;
+}
+
+.treemap-legend__ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: .7rem;
 }
 
 .tooltip {
@@ -106,6 +139,20 @@ body {
   font-size: .8125rem;
   line-height: 1.45;
   pointer-events: none;
+}
+
+.tooltip[style*="display: block"] {
+  display: block;
+}
+
+@media (max-width: 575.98px) {
+  .treemap-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .treemap-legend__ticks {
+    grid-column: 1;
+  }
 }
 
 .empty-state {
