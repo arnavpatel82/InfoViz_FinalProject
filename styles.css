@@ -52,6 +52,31 @@ body {
   pointer-events: none;
 }
 
+.unit-label,
+.unit-value,
+.trend-legend text {
+  fill: #334155;
+  font-size: 10px;
+}
+
+.unit-bar {
+  rx: 2px;
+}
+
+.grid-lines .domain {
+  display: none;
+}
+
+.grid-lines .tick line {
+  stroke: #e2e8f0;
+}
+
+.grid-lines .tick text,
+#bar-graph .tick text {
+  fill: #64748b;
+  font-size: 10px;
+}
+
 .treemap-legend {
   display: flex;
   align-items: center;
